@@ -1,6 +1,8 @@
 const serifCjkStack =
   '"Charter", "Iowan Old Style", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "Noto Serif SC", serif';
 
+export const desktopSizes = { sansFontSize: 15, codeFontSize: 13 };
+
 const fonts = {
   open: {
     ui: '"DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
@@ -9,7 +11,7 @@ const fonts = {
   },
   serifCjk: {
     ui: serifCjkStack,
-    code: '"JetBrains Mono", ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace',
+    code: null,
     content: serifCjkStack,
     prose: serifCjkStack
   }
@@ -440,6 +442,7 @@ palettes.claudeDesktopSerifLight = {
   ...palettes.claudeDesktopLight,
   slug: "claude-desktop-serif-light",
   name: "Claude Desktop Serif Light",
+  accentSource: "custom",
   fonts: fonts.serifCjk
 };
 
@@ -447,6 +450,7 @@ palettes.claudeDesktopSerifDark = {
   ...palettes.claudeDesktopDark,
   slug: "claude-desktop-serif-dark",
   name: "Claude Desktop Serif Dark",
+  accentSource: "custom",
   fonts: fonts.serifCjk
 };
 
@@ -907,6 +911,7 @@ function buildShareTheme(palette) {
       variant: palette.type,
       theme: {
         accent: palette.accent,
+        accentSource: palette.accentSource,
         contrast: palette.shareContrast,
         fonts: {
           code: palette.fonts.code,
@@ -929,3 +934,4 @@ function buildShareTheme(palette) {
 }
 
 export const shareThemes = Object.values(palettes).map(buildShareTheme);
+export const serifThemes = shareThemes.filter(({ slug }) => slug.startsWith("claude-desktop-serif-"));

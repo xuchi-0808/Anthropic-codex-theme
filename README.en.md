@@ -1,29 +1,57 @@
 <h1 align="center">Anthropic Codex Theme</h1>
 
-<p align="center"><strong>Make OpenAI Codex feel like Claude: warm ivory, soft copper, calm contrast.</strong></p>
-<p align="center">Copy one line, paste it into Codex, done. Nothing to install. Also includes Catppuccin, Nord, Tokyo Night, Gruvbox, One Dark and two CJK-aware serif variants.</p>
-
 <p align="center">
-  <a href="https://minilv.github.io/Anthropic-codex-theme/">Homepage · one-click copy</a> ·
   <a href="./README.md">简体中文</a> · <strong>English</strong>
 </p>
 
-<p align="center">
-  <img alt="stars" src="https://img.shields.io/github/stars/miniLV/Anthropic-codex-theme?style=flat-square&color=CA7554">
-  <img alt="themes" src="https://img.shields.io/badge/themes-14-CA7554?style=flat-square">
-  <img alt="license" src="https://img.shields.io/badge/license-MIT-739245?style=flat-square">
-</p>
+## Claude Desktop Serif
 
-<p align="center"><img src="./screenshots/codex_anthropic.jpg" alt="Codex with the Anthropic theme" width="860"></p>
+This pair uses serif fonts in the Codex desktop sidebar and chat. It prefers Charter for English and Songti SC for Simplified Chinese. Code uses the system monospace font.
 
-## Why this one
+1. In **Settings → Appearance**, choose **Import** on the **Light Theme** card and paste the light string.
+2. Import the dark string on the **Dark Theme** card. Codex stores the two appearances separately.
+3. Set **UI font size** to **15 px** and **Code font size** to **13 px**. These sizes are separate desktop settings.
 
-- **Ten-second setup.** Codex already has a theme import box; this is just the right line to paste.
-- **Feels like Claude.** Ivory `#F8F6F1` surface, copper `#CA7554` accent, warm ink, DM Sans + JetBrains Mono.
-- **Light and dark.** Every theme ships as a pair.
-- **Nothing to break.** No patching, no app files touched. Switch back in Settings any time.
+After cloning, open `docs/index.html` in a browser to preview the fonts on this computer and copy either theme.
 
-## Gallery
+[Light import string](./share/claude-desktop-serif-light.txt)
+
+```text
+codex-theme-v1:{"codeThemeId":"codex","variant":"light","theme":{"accent":"#CA7554","accentSource":"custom","contrast":25,"fonts":{"code":null,"content":"\"Charter\", \"Iowan Old Style\", \"Songti SC\", \"Noto Serif CJK SC\", \"Source Han Serif SC\", \"Noto Serif SC\", serif","ui":"\"Charter\", \"Iowan Old Style\", \"Songti SC\", \"Noto Serif CJK SC\", \"Source Han Serif SC\", \"Noto Serif SC\", serif"},"ink":"#38342E","opaqueWindows":true,"semanticColors":{"diffAdded":"#739245","diffRemoved":"#C37967","skill":"#CA7554"},"surface":"#F8F6F1"}}
+```
+
+[Dark import string](./share/claude-desktop-serif-dark.txt)
+
+```text
+codex-theme-v1:{"codeThemeId":"codex","variant":"dark","theme":{"accent":"#CA7554","accentSource":"custom","contrast":55,"fonts":{"code":null,"content":"\"Charter\", \"Iowan Old Style\", \"Songti SC\", \"Noto Serif CJK SC\", \"Source Han Serif SC\", \"Noto Serif SC\", serif","ui":"\"Charter\", \"Iowan Old Style\", \"Songti SC\", \"Noto Serif CJK SC\", \"Source Han Serif SC\", \"Noto Serif SC\", serif"},"ink":"#E8E4DC","opaqueWindows":true,"semanticColors":{"diffAdded":"#7FA84A","diffRemoved":"#C37967","skill":"#CA7554"},"surface":"#1E1D1B"}}
+```
+
+### Check the fonts on a new computer
+
+The theme stores font names. Each character uses a font available on the current system. The stack starts with Charter and Iowan Old Style, then tries Songti SC, Noto Serif CJK SC, Source Han Serif SC and Noto Serif SC before falling back to the system serif font.
+
+- **macOS** — Check that Charter and Songti SC are active in Font Book. Download or enable missing fonts there.
+- **Windows** — For Simplified Chinese, download [Noto Serif CJK SC](https://github.com/notofonts/noto-cjk/tree/main/Serif/OTF/SimplifiedChinese) in Regular and Bold. Right-click the `.otf` or `.ttf` files and select **Install**.
+- **Linux** — Copy the font files into `~/.local/share/fonts/` and refresh the font cache with `fc-cache -f`.
+
+Reopen Codex after installing fonts. If only the sidebar uses a serif face, check that **Content font** matches **UI font** for the active theme. **Code font** should read **System**.
+
+### Migrate with a configuration file
+
+The [desktop configuration example](./settings/codex-desktop.example.toml) sets both appearances and font sizes in one place. Quit Codex, merge the keys into the existing `[desktop]` table in `~/.codex/config.toml`, and replace the corresponding light and dark theme tables and their subtables. Keep each table header unique and preserve other personal settings. Reopen Codex.
+
+## Other themes
+
+The original Anthropic pair uses [DM Sans](https://fonts.google.com/specimen/DM+Sans) and [JetBrains Mono](https://www.jetbrains.com/lp/mono/). The gallery shows this original pair and the other palettes.
+
+| Theme | Light | Dark |
+|---|---|---|
+| Anthropic | [Light](./share/claude-desktop-light.txt) | [Dark](./share/claude-desktop-dark.txt) |
+| Catppuccin | [Latte](./share/catppuccin-latte.txt) | [Mocha](./share/catppuccin-mocha.txt) |
+| Nord | [Light](./share/nord-light.txt) | [Dark](./share/nord-dark.txt) |
+| Tokyo Night | [Light](./share/tokyo-night-light.txt) | [Dark](./share/tokyo-night-dark.txt) |
+| Gruvbox | [Light](./share/gruvbox-light.txt) | [Dark](./share/gruvbox-dark.txt) |
+| One | [Light](./share/one-light.txt) | [Dark](./share/one-dark.txt) |
 
 | Codex Default | Anthropic | Catppuccin Mocha |
 |:---:|:---:|:---:|
@@ -32,100 +60,6 @@
 | Nord | Tokyo Night | Gruvbox | One Dark |
 |:---:|:---:|:---:|:---:|
 | ![nord](./screenshots/codex_nord.jpg) | ![tokyo-night](./screenshots/codex_tokyo-night.jpg) | ![gruvbox](./screenshots/codex_gruvbox.jpg) | ![one-dark](./screenshots/codex_one-dark.jpg) |
-
-## Import
-
-1. Copy any share string below (or from `share/<slug>.txt`).
-2. Open Codex → Settings → **Appearance** → Import under the Light Theme or Dark Theme card.
-3. Paste the string. Done.
-
-| Theme | Light | Dark |
-|---|---|---|
-| Anthropic | `share/claude-desktop-light.txt` | `share/claude-desktop-dark.txt` |
-| Claude Desktop Serif | `share/claude-desktop-serif-light.txt` | `share/claude-desktop-serif-dark.txt` |
-| Catppuccin | `share/catppuccin-latte.txt` | `share/catppuccin-mocha.txt` |
-| Nord | `share/nord-light.txt` | `share/nord-dark.txt` |
-| Tokyo Night | `share/tokyo-night-light.txt` | `share/tokyo-night-dark.txt` |
-| Gruvbox | `share/gruvbox-light.txt` | `share/gruvbox-dark.txt` |
-| One Dark / One Light | `share/one-light.txt` | `share/one-dark.txt` |
-
-**Anthropic Light:**
-
-```
-codex-theme-v1:{"codeThemeId":"codex","variant":"light","theme":{"accent":"#CA7554","contrast":25,"fonts":{"code":"\"JetBrains Mono\", ui-monospace, \"SFMono-Regular\", \"Cascadia Mono\", Menlo, Consolas, monospace","ui":"\"DM Sans\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"},"ink":"#38342E","opaqueWindows":true,"semanticColors":{"diffAdded":"#739245","diffRemoved":"#C37967","skill":"#CA7554"},"surface":"#F8F6F1"}}
-```
-
-**Anthropic Dark:**
-
-```
-codex-theme-v1:{"codeThemeId":"codex","variant":"dark","theme":{"accent":"#CA7554","contrast":55,"fonts":{"code":"\"JetBrains Mono\", ui-monospace, \"SFMono-Regular\", \"Cascadia Mono\", Menlo, Consolas, monospace","ui":"\"DM Sans\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"},"ink":"#E8E4DC","opaqueWindows":true,"semanticColors":{"diffAdded":"#7FA84A","diffRemoved":"#C37967","skill":"#CA7554"},"surface":"#1E1D1B"}}
-```
-
-See the `share/` directory for every other theme's one-line import string.
-
-### Claude Desktop Serif
-
-This pair keeps the Anthropic Light / Dark colors and sets both
-`fonts.ui` and `fonts.content` to:
-
-```text
-"Charter", "Iowan Old Style", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "Noto Serif SC", serif
-```
-
-Font selection is character-based. Latin text uses `Charter`, falls back
-to `Iowan Old Style`, and CJK text uses `Songti SC`. On systems without
-macOS fonts, install `Noto Serif CJK SC` or Source Han Serif. The final
-`serif` entry provides a generic fallback. Code stays in `JetBrains Mono`
-so source remains easy to scan.
-
-Use this variant when you want a calmer serif treatment for both English
-and Chinese prose. macOS ships with Charter, Iowan Old Style and Songti
-SC. Other platforms may need the fallback fonts installed.
-
-### Recommended sizes
-
-`Songti SC` looks thin at 14px. After importing this variant, bump the
-base sizes in `~/.codex/config.toml`:
-
-```toml
-[desktop]
-sansFontSize = 15
-codeFontSize = 13
-```
-
-Codex defaults are 14 / 12; 15 / 13 gives CJK strokes enough pixels while
-keeping the layout compact. The same controls are in Settings → Appearance.
-These sizes are app settings and are not part of the theme import string.
-See `settings/codex-desktop.example.toml` for a copyable example.
-
-## Fonts (optional)
-
-The theme works out of the box with system fonts. For the closest Anthropic feel, install:
-
-| Font | Download |
-|---|---|
-| **DM Sans** | [Google Fonts](https://fonts.google.com/specimen/DM+Sans) |
-| **JetBrains Mono** | [JetBrains](https://www.jetbrains.com/lp/mono/) |
-| **Noto Serif CJK SC** | [Noto CJK](https://github.com/notofonts/noto-cjk) |
-
-<details>
-<summary>Install commands</summary>
-
-**macOS (Homebrew)**
-```bash
-brew install --cask font-jetbrains-mono font-dm-sans
-```
-
-**Windows** — Download, select all `.ttf` → right-click → Install for all users.
-
-**Linux**
-```bash
-mkdir -p ~/.local/share/fonts
-# copy .ttf files there
-fc-cache -fv
-```
-
-</details>
 
 ## Theme Specs
 
@@ -146,8 +80,9 @@ fc-cache -fv
 | One Light | `#FAFAFA` | `#383A42` | `#4078F2` blue | 15 |
 | One Dark | `#282C34` | `#ABB2BF` | `#61AFEF` blue | 45 |
 
-
 ## Files
+
+Codex desktop uses the strings in `share/` or `settings/codex-desktop.example.toml`. The `themes/` directory and `settings/public-fonts.example.json` are for VS Code.
 
 ```text
 share/
@@ -174,6 +109,6 @@ src/
 ## Rebuild
 
 ```bash
-npm run build      # regenerate themes/ and share/
-npm run validate   # build + check JSON + share string format
+npm run build      # regenerate themes, share strings, desktop example, READMEs and pages
+npm run validate   # check files, font settings and copy buttons against the theme source
 ```

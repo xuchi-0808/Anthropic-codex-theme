@@ -1,7 +1,12 @@
 // Generates the bilingual landing site in docs/ from share/*.txt
+import assert from 'node:assert/strict';
 import fs from 'node:fs';
-const BASE = 'https://minilv.github.io/Anthropic-codex-theme/';
-const REPO = 'https://github.com/miniLV/Anthropic-codex-theme';
+import { desktopSizes, serifThemes, shareThemes } from '../src/theme-spec.mjs';
+
+const BASE = 'https://xuchi-0808.github.io/Anthropic-codex-theme/';
+const REPO = 'https://github.com/xuchi-0808/Anthropic-codex-theme';
+const noto = 'https://github.com/notofonts/noto-cjk/tree/main/Serif/OTF/SimplifiedChinese';
+const { sansFontSize, codeFontSize } = desktopSizes;
 const themes = [
   ['Anthropic', 'claude-desktop-light', 'claude-desktop-dark', 'anthropic', '#F8F6F1', '#1E1D1B', '#CA7554'],
   ['Catppuccin', 'catppuccin-latte', 'catppuccin-mocha', 'catppuccin', '#EFF1F5', '#1E1E2E', '#FAB387'],
@@ -10,49 +15,73 @@ const themes = [
   ['Gruvbox', 'gruvbox-light', 'gruvbox-dark', 'gruvbox', '#FBF1C7', '#282828', '#FE8019'],
   ['One Dark / Light', 'one-light', 'one-dark', 'one-dark', '#FAFAFA', '#282C34', '#61AFEF'],
 ];
-const share = (s) => fs.readFileSync(`share/${s}.txt`, 'utf8').trim();
-const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const esc = (text) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const imports = new Map(shareThemes.map(({ slug }) => {
+  const text = fs.readFileSync(`share/${slug}.txt`, 'utf8').trim();
+  return [slug, esc(text)];
+}));
 const T = {
   en: {
-    lang: 'en', path: '', other: 'zh/', otherLabel: '中文',
-    title: 'Anthropic Codex Theme — Claude-style warm themes for OpenAI Codex',
-    desc: 'Give OpenAI Codex the warm ivory and copper look of Claude. Copy one line, paste into Codex → Settings → Appearance → Import. Also includes Catppuccin, Nord, Tokyo Night, Gruvbox and One Dark. Free, MIT.',
-    h1: 'Make Codex feel<br>like Claude.',
-    sub: 'Warm ivory, soft copper, calm contrast. Copy one line, paste it into Codex, done. Nothing to install.',
-    cta: 'Copy Anthropic Light', cta2: 'View on GitHub',
-    how: 'Three steps, about ten seconds',
-    steps: ['Pick a theme below and press <b>Copy</b>.', 'Open Codex → <b>Settings</b> → <b>Appearance</b> → Import under Light or Dark Theme.', 'Paste the line and confirm.'],
-    gallery: 'Themes', light: 'Light', dark: 'Dark', copy: 'Copy', copied: 'Copied',
+    lang: 'en', path: '', other: 'zh/index.html', otherLabel: '中文',
+    title: 'Claude Desktop Serif for Codex | Anthropic Codex Theme',
+    desc: 'Preview light and dark Codex themes with serif text in the sidebar and chat. Copy either theme for Codex desktop.',
+    sub: 'Preview the fonts available on this computer. The sidebar and chat prefer Charter for English and Songti SC for Chinese.',
+    cta: { light: 'Copy light theme', dark: 'Copy dark theme' },
+    how: 'Import in Codex',
+    steps: [
+      'Copy the light theme. In <b>Settings → Appearance</b>, choose <b>Import</b> under Light Theme and paste.',
+      'Copy the dark theme and import it under <b>Dark Theme</b>. The two appearances are saved separately.',
+      `Set <b>UI font size</b> to ${sansFontSize} px and <b>Code font size</b> to ${codeFontSize} px. Leave Code font on System.`
+    ],
+    gallery: 'Other themes', light: 'Light', dark: 'Dark', copy: 'Copy', copied: 'Copied',
+    manual: 'Select and copy the theme text manually',
     before: 'Before and after', beforeL: 'Codex default', afterL: 'With Anthropic theme',
-    fonts: 'For the closest feel, install <a href="https://fonts.google.com/specimen/DM+Sans">DM Sans</a> and <a href="https://www.jetbrains.com/lp/mono/">JetBrains Mono</a>. System fonts work fine too.',
+    fonts: `Missing a Chinese serif font? Enable Songti SC in Font Book on macOS, or install <a href="${noto}">Noto Serif CJK SC</a>. Reopen Codex after installing fonts.`,
     foot: 'Open source under MIT. Not affiliated with Anthropic or OpenAI.',
   },
   zh: {
-    lang: 'zh-CN', path: 'zh/', other: '../', otherLabel: 'English',
-    title: 'Anthropic Codex 主题 — 让 OpenAI Codex 换上 Claude 的暖色外观',
-    desc: '一行字符串，让 Codex 换上 Claude 那种象牙白配铜色的界面。复制后粘贴到 Codex 设置里的导入即可，不用装任何东西。另含 Catppuccin、Nord、Tokyo Night、Gruvbox、One Dark。免费开源。',
-    h1: '让 Codex<br>用起来像 Claude。',
-    sub: '象牙白底色，柔和的铜色点缀，对比不刺眼。复制一行，粘进 Codex 就好，什么都不用装。',
-    cta: '复制 Anthropic 浅色', cta2: '去 GitHub 看看',
-    how: '三步，十秒钟',
-    steps: ['在下面挑一个主题，点 <b>复制</b>。', '打开 Codex → <b>Settings</b> → <b>Appearance</b> → 在 Light / Dark Theme 里点 Import。', '粘贴，确认。'],
-    gallery: '主题', light: '浅色', dark: '深色', copy: '复制', copied: '已复制',
+    lang: 'zh-CN', path: 'zh/', other: '../index.html', otherLabel: 'English',
+    title: 'Claude Desktop Serif | Codex 中英文衬线主题',
+    desc: '预览并复制 Codex 桌面端的浅色和深色主题，让侧边栏和聊天正文都使用衬线字体。',
+    sub: '预览使用这台电脑上的字体。侧边栏和聊天正文的中文优先用宋体，英文优先用 Charter。',
+    cta: { light: '复制浅色主题', dark: '复制深色主题' },
+    how: '导入到 Codex',
+    steps: [
+      '复制浅色主题，在 <b>Settings → Appearance</b> 的 Light Theme 下点 <b>Import</b>，粘贴并确认。',
+      '复制深色主题，在 <b>Dark Theme</b> 下单独导入。这样切换外观时也能用上衬线字体。',
+      `把 <b>UI font size</b> 设为 ${sansFontSize} px，<b>Code font size</b> 设为 ${codeFontSize} px。代码字体使用 System。`
+    ],
+    gallery: '其他主题', light: '浅色', dark: '深色', copy: '复制', copied: '已复制',
+    manual: '请选择并手动复制主题文本',
     before: '换前换后', beforeL: 'Codex 默认', afterL: '换上 Anthropic 主题',
-    fonts: '想要更接近原版的观感，可以装上 <a href="https://fonts.google.com/specimen/DM+Sans">DM Sans</a> 和 <a href="https://www.jetbrains.com/lp/mono/">JetBrains Mono</a>。不装也能用。',
+    fonts: `如果中文没有显示为衬线字体，可在 macOS「字体册」中启用宋体，或安装 <a href="${noto}">Noto Serif CJK SC</a>，再重新打开 Codex。`,
     foot: 'MIT 开源。与 Anthropic、OpenAI 没有任何关联。',
   },
 };
 function page(L) {
   const r = L.path ? '../' : '';
   const url = BASE + L.path;
+  const previews = serifThemes.map(({ slug, data }) => {
+    const { surface, ink, fonts } = data.theme;
+    return `
+    <article class="sample" style="background:${surface};color:${ink};font-family:${esc(fonts.ui)}">
+      <h2>${L[data.variant]}</h2>
+      <div style="font-family:${esc(fonts.content)}">
+        <p lang="zh-CN">窗外的雨停了，天边露出一弯新月。</p>
+        <p lang="en">The rain has stopped. A crescent moon appears.</p>
+      </div>
+      <code>print("Hello, Codex!")</code>
+      <button data-s="${imports.get(slug)}">${L.cta[data.variant]}</button>
+    </article>`;
+  }).join('');
   const ld = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Anthropic Codex Theme', applicationCategory: 'DeveloperApplication', operatingSystem: 'macOS, Windows, Linux', description: L.desc, url, inLanguage: L.lang, license: 'https://opensource.org/licenses/MIT', codeRepository: REPO, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } };
   const cards = themes.map(([n, l, d, shot, sl, sd, ac]) => `
       <article class="card">
         <img src="${r}assets/codex_${shot}.jpg" alt="${n} theme in Codex" loading="lazy">
         <div class="meta"><h3><span class="dot" style="background:${ac}"></span>${n}</h3>
           <div class="btns">
-            <button data-s="${esc(share(l))}"><i style="background:${sl}"></i>${L.light} · ${L.copy}</button>
-            <button data-s="${esc(share(d))}"><i style="background:${sd}"></i>${L.dark} · ${L.copy}</button>
+            <button data-s="${imports.get(l)}"><i style="background:${sl}"></i>${L.light} · ${L.copy}</button>
+            <button data-s="${imports.get(d)}"><i style="background:${sd}"></i>${L.dark} · ${L.copy}</button>
           </div></div>
       </article>`).join('');
   return `<!doctype html>
@@ -72,58 +101,134 @@ function page(L) {
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='%23CA7554'/></svg>">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <style>
-:root{--bg:#F8F6F1;--ink:#38342E;--soft:#6B6459;--ac:#CA7554;--card:#FFFDF9;--line:#E8E2D6}
+:root{--bg:#F8F6F1;--ink:#38342E;--soft:#6B6459;--ac:#CA7554;--card:#FFFDF9;--line:#E8E2D6;--serif:${serifThemes[0].data.theme.fonts.ui}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "DM Sans",ui-sans-serif,system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif}
-a{color:var(--ac)}.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+a{color:#934328}.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
 nav{display:flex;justify-content:space-between;align-items:center;padding:26px 0}nav b{font-size:18px}nav a{text-decoration:none;color:var(--ink);margin-left:22px;font-size:16px}
-.hero{padding:80px 0 56px}h1{font-family:Georgia,"Tiempos Headline","Songti SC",serif;font-weight:400;font-size:clamp(44px,7vw,84px);line-height:1.05;margin:0 0 28px;letter-spacing:-.02em}
-.sub{font-size:22px;color:var(--soft);max-width:640px;margin:0 0 36px}
-.btn{display:inline-block;border:0;border-radius:12px;padding:15px 24px;font:inherit;font-size:17px;cursor:pointer;text-decoration:none;margin:0 12px 12px 0}
-.p{background:var(--ac);color:#fff}.s{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.shot{margin:40px 0 0;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(80,50,20,.35);border:1px solid var(--line)}.shot img{width:100%;display:block}
-section{padding:88px 0}h2{font-family:Georgia,"Songti SC",serif;font-weight:400;font-size:44px;margin:0 0 36px}
-ol.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;counter-reset:s}
-ol.steps li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;counter-increment:s}ol.steps li:before{content:counter(s);display:block;font:400 40px Georgia,serif;color:var(--ac);margin-bottom:8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:26px}
+.hero{padding:40px 0 0;border-top:1px solid var(--line)}
+h1{font:400 clamp(36px,6.6vw,76px)/1.08 var(--serif);margin:0 0 18px;letter-spacing:-.025em}
+.sub{color:var(--soft);max-width:75ch;margin:0 0 32px}
+.previews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid #d5ccbd;border-radius:16px;overflow:hidden}
+.sample{padding:clamp(22px,3vw,40px);font-size:${sansFontSize}px;line-height:1.7}
+.sample h2{font:inherit;font-size:28px;margin:0 0 14px}
+.sample p{margin:0 0 4px;text-wrap:balance}
+.sample code{display:block;width:fit-content;margin:18px 0 32px;padding:5px 10px;border-radius:6px;background:color-mix(in srgb,currentColor 7%,transparent);font:${codeFontSize}px/1.6 ui-monospace,"SFMono-Regular","SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+.sample button{border:0;background:#934328;color:#fff;font:600 15px/1.5 system-ui;cursor:pointer;border-radius:9px;padding:11px 20px}
+.sample:last-child button{background:#efac8e;color:#321b11}
+.sample button:hover{filter:brightness(1.12)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:4px}
+section{padding:52px 0 12px}h2{font:400 clamp(28px,4vw,40px)/1.2 var(--serif);margin:0 0 24px}
+ol.steps{padding:0 0 0 22px;display:grid;gap:8px;font-size:16px}
+ol.steps li{padding-left:6px}
+ol.steps li::marker{font-weight:600;color:#934328}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}.card img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;display:block;border-bottom:1px solid var(--line)}
 .meta{padding:20px 22px 24px}.meta h3{margin:0 0 14px;font-size:21px;font-weight:600}.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:10px}
 .btns{display:flex;gap:10px;flex-wrap:wrap}.btns button{font:inherit;font-size:15px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer;color:var(--ink)}
 .btns button:hover{border-color:var(--ac)}.btns i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;border:1px solid #0002;vertical-align:-1px}
 .ba{display:grid;grid-template-columns:1fr 1fr;gap:24px}.ba figure{margin:0}.ba img{width:100%;border-radius:14px;border:1px solid var(--line)}.ba figcaption{color:var(--soft);margin-top:10px;font-size:16px}
-@media(max-width:760px){.ba{grid-template-columns:1fr}}
+@media(max-width:760px){
+  .previews,.ba{grid-template-columns:1fr}
+  .wrap{padding:0 18px}
+  nav{flex-wrap:wrap;gap:10px;padding:18px 0}
+  nav b{font-size:16px}
+  nav a{margin:0 0 0 12px;font-size:14px}
+  nav a:first-child{margin-left:0}
+  .hero{padding-top:28px}
+  .sub{font-size:16px;margin-bottom:22px}
+  .sample code{margin:12px 0 20px}
+}
 .note{color:var(--soft);font-size:17px}footer{padding:48px 0 64px;color:var(--soft);font-size:15px;border-top:1px solid var(--line)}
-.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;transition:.2s}.toast.on{opacity:1}
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;pointer-events:none}
+.toast:empty{display:none}
+.manual{display:block;max-width:100%;width:100%;margin-top:12px;font:13px/1.5 monospace}
 </style>
 </head>
 <body>
 <div class="wrap">
 <nav><b>Anthropic Codex Theme</b><div><a href="${REPO}">GitHub</a><a href="${L.other}" hreflang="${L.lang === 'en' ? 'zh-CN' : 'en'}">${L.otherLabel}</a></div></nav>
 <header class="hero">
-  <h1>${L.h1}</h1><p class="sub">${L.sub}</p>
-  <button class="btn p" data-s="${esc(share('claude-desktop-light'))}">${L.cta}</button><a class="btn s" href="${REPO}">${L.cta2} →</a>
-  <div class="shot"><img src="${r}assets/codex_anthropic.jpg" alt="OpenAI Codex with the Anthropic theme"></div>
+  <h1>Claude Desktop Serif</h1><p class="sub">${L.sub}</p>
+  <div class="previews">${previews}</div>
 </header>
-<section><h2>${L.how}</h2><ol class="steps">${L.steps.map((s) => `<li>${s}</li>`).join('')}</ol></section>
-<section><h2>${L.gallery}</h2><div class="grid">${cards}</div><p class="note" style="margin-top:32px">${L.fonts}</p></section>
+<section><h2>${L.how}</h2><ol class="steps">${L.steps.map((step) => `<li>${step}</li>`).join('')}</ol><p class="note">${L.fonts}</p></section>
+<section><h2>${L.gallery}</h2><div class="grid">${cards}</div></section>
 <section><h2>${L.before}</h2><div class="ba"><figure><img src="${r}assets/codex_default.jpg" alt="${L.beforeL}" loading="lazy"><figcaption>${L.beforeL}</figcaption></figure><figure><img src="${r}assets/codex_anthropic.jpg" alt="${L.afterL}" loading="lazy"><figcaption>${L.afterL}</figcaption></figure></div></section>
 <footer>${L.foot} · <a href="${REPO}">GitHub</a></footer>
 </div>
-<div class="toast" id="t">${L.copied}</div>
-<script>document.querySelectorAll('[data-s]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.s)}catch(e){const a=document.createElement('textarea');a.value=b.dataset.s;document.body.append(a);a.select();document.execCommand('copy');a.remove()}const t=document.getElementById('t');t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1400)})</script>
+<div class="toast" role="status"></div>
+<script>
+const toast = document.querySelector('.toast');
+let toastTimer;
+for (const button of document.querySelectorAll('[data-s]')) {
+  button.addEventListener('click', async () => {
+    clearTimeout(toastTimer);
+    toast.textContent = '';
+    document.querySelector('.manual')?.remove();
+    try {
+      await navigator.clipboard.writeText(button.dataset.s);
+    } catch {
+      const field = document.createElement('textarea');
+      field.className = 'manual';
+      field.readOnly = true;
+      field.value = button.dataset.s;
+      field.setAttribute('aria-label', '${L.manual}');
+      button.after(field);
+      field.select();
+      let copied = false;
+      try {
+        copied = document.execCommand?.('copy');
+      } catch {
+        copied = false;
+      }
+      if (!copied) {
+        toast.textContent = '${L.manual}';
+        return;
+      }
+      field.remove();
+      button.focus();
+    }
+    toast.textContent = '${L.copied}';
+    toastTimer = setTimeout(() => { toast.textContent = ''; }, 1600);
+  });
+}
+</script>
 </body></html>
 `;
 }
-fs.mkdirSync('docs/zh', { recursive: true });
-fs.mkdirSync('docs/assets', { recursive: true });
-for (const f of fs.readdirSync('screenshots')) fs.copyFileSync(`screenshots/${f}`, `docs/assets/${f}`);
-fs.writeFileSync('docs/index.html', page(T.en));
-fs.writeFileSync('docs/zh/index.html', page(T.zh));
-const today = new Date().toISOString().slice(0, 10);
-fs.writeFileSync('docs/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+const check = process.argv.includes('--check');
+if (!check) {
+  fs.mkdirSync('docs/zh', { recursive: true });
+  fs.mkdirSync('docs/assets', { recursive: true });
+  for (const name of fs.readdirSync('screenshots')) {
+    fs.copyFileSync(`screenshots/${name}`, `docs/assets/${name}`);
+  }
+}
+
+function emit(path, content) {
+  if (check) {
+    const actual = fs.readFileSync(path, 'utf8').replaceAll('\r\n', '\n');
+    assert.ok(actual === content, `${path} is out of date. Run npm run build.`);
+  } else {
+    fs.writeFileSync(path, content);
+  }
+}
+
+const expected = [...imports.values()].sort();
+const featured = serifThemes.map(({ slug }) => imports.get(slug));
+for (const language of Object.values(T)) {
+  const html = page(language);
+  const buttons = Array.from(html.matchAll(/<button data-s="([^"]+)"/g), match => match[1]);
+  assert.deepEqual(buttons.slice(0, 2), featured, `${language.lang}: feature Serif Light and Dark first`);
+  assert.deepEqual(buttons.sort(), expected, `${language.lang}: include every theme exactly once`);
+  emit(`docs/${language.path}index.html`, html);
+}
+emit('docs/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${['', 'zh/'].map((p) => `  <url><loc>${BASE}${p}</loc><lastmod>${today}</lastmod>
+${['', 'zh/'].map((path) => `  <url><loc>${BASE}${path}</loc>
     <xhtml:link rel="alternate" hreflang="en" href="${BASE}"/><xhtml:link rel="alternate" hreflang="zh-CN" href="${BASE}zh/"/></url>`).join('\n')}
 </urlset>
 `);
-fs.writeFileSync('docs/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${BASE}sitemap.xml\n`);
-fs.writeFileSync('docs/.nojekyll', '');
+emit('docs/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${BASE}sitemap.xml\n`);
+emit('docs/.nojekyll', '');
+console.log(`${check ? 'Verified' : 'Built'} both pages with ${expected.length} copy buttons each.`);

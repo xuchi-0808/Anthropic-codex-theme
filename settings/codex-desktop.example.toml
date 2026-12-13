@@ -1,11 +1,39 @@
-# Codex Desktop reading settings for the Claude Desktop Serif themes.
-#
-# The theme import string already sets the serif font stack. These values
-# only give CJK text more room; copy them into ~/.codex/config.toml or set
-# them in Settings -> Appearance.
-#
-# Codex defaults: sansFontSize = 14, codeFontSize = 12.
-
 [desktop]
 sansFontSize = 15
 codeFontSize = 13
+appearanceLightCodeThemeId = "codex"
+appearanceDarkCodeThemeId = "codex"
+
+[desktop.appearanceLightChromeTheme]
+accent = "#CA7554"
+accentSource = "custom"
+contrast = 25
+ink = "#38342E"
+opaqueWindows = true
+surface = "#F8F6F1"
+
+[desktop.appearanceLightChromeTheme.fonts]
+content = "\"Charter\", \"Iowan Old Style\", \"Songti SC\", \"Noto Serif CJK SC\", \"Source Han Serif SC\", \"Noto Serif SC\", serif"
+ui = "\"Charter\", \"Iowan Old Style\", \"Songti SC\", \"Noto Serif CJK SC\", \"Source Han Serif SC\", \"Noto Serif SC\", serif"
+
+[desktop.appearanceLightChromeTheme.semanticColors]
+diffAdded = "#739245"
+diffRemoved = "#C37967"
+skill = "#CA7554"
+
+[desktop.appearanceDarkChromeTheme]
+accent = "#CA7554"
+accentSource = "custom"
+contrast = 55
+ink = "#E8E4DC"
+opaqueWindows = true
+surface = "#1E1D1B"
+
+[desktop.appearanceDarkChromeTheme.fonts]
+content = "\"Charter\", \"Iowan Old Style\", \"Songti SC\", \"Noto Serif CJK SC\", \"Source Han Serif SC\", \"Noto Serif SC\", serif"
+ui = "\"Charter\", \"Iowan Old Style\", \"Songti SC\", \"Noto Serif CJK SC\", \"Source Han Serif SC\", \"Noto Serif SC\", serif"
+
+[desktop.appearanceDarkChromeTheme.semanticColors]
+diffAdded = "#7FA84A"
+diffRemoved = "#C37967"
+skill = "#CA7554"

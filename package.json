@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node ./scripts/build-themes.mjs",
-    "validate": "npm run build && jq empty ./themes/*.json ./settings/public-fonts.example.json && grep -l '^codex-theme-v1:' ./share/*.txt",
+    "build": "node ./scripts/build-themes.mjs && npm run site",
+    "validate": "node ./scripts/build-themes.mjs --check && node ./scripts/build-site.mjs --check",
     "site": "node ./scripts/build-site.mjs"
   }
 }
